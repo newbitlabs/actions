@@ -3,7 +3,7 @@
 Shared actions for all organization repos.
 
 ```yaml
-- uses: HereticSoftware/actions/<action>@<sha> # v1.0.0
+- uses: newbitlabs/actions/<action>@<sha> # v1.0.0
 ```
 
 Pin to a commit SHA with the release tag as a comment; Renovate (`helpers:pinGitHubActionDigests`) updates both.
@@ -19,7 +19,7 @@ Runs `dotnet run --file <file> -c Release -- --target <target> <arguments>`.
 | `arguments` | | | Additional arguments, separated by spaces. |
 
 ```yaml
-- uses: HereticSoftware/actions/cake-file@<sha>
+- uses: newbitlabs/actions/cake-file@<sha>
   with:
     target: Renovate
     arguments: --repository=${{ github.repository }}
@@ -37,7 +37,7 @@ On tag runs, fails when the tagged commit is not on `origin/<branch>`. Passes on
 - uses: actions/checkout@<sha>
   with:
     fetch-depth: 0
-- uses: HereticSoftware/actions/enforce-tag-on-branch@<sha>
+- uses: newbitlabs/actions/enforce-tag-on-branch@<sha>
 ```
 
 ## [renovate](renovate/action.yaml)
@@ -66,7 +66,7 @@ jobs:
       pull-requests: write
       issues: write
     steps:
-      - uses: HereticSoftware/actions/renovate@<sha>
+      - uses: newbitlabs/actions/renovate@<sha>
         with:
           token: ${{ secrets.RENOVATE_TOKEN || github.token }}
           project-url: ${{ vars.DEPENDENCIES_PROJECT_URL }}
@@ -90,7 +90,7 @@ Installs the SDK from `global.json`. `sdk.rollForward` selects the installed ver
 | `workload-restore` | | `false` | Run `dotnet workload restore` after install. |
 
 ```yaml
-- uses: HereticSoftware/actions/setup-dotnet@<sha>
+- uses: newbitlabs/actions/setup-dotnet@<sha>
   with:
     workload-restore: true
 ```

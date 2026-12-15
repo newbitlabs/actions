@@ -46,16 +46,14 @@ Runs `npx renovate` on the current repository, then adds the PRs from its report
 
 | Input | Required | Default | Description |
 |---|---|---|---|
-| `token` | | `github.token` | Token Renovate uses to open PRs. With `github.token`, files under `.github/workflows/` are skipped. |
+| `token` | | `github.token` | Token Renovate uses to open PRs. |
 | `git-author` | | `github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>` | Commit author as `Name <email>`. |
 | `project-url` | | | Project URL, e.g. `https://github.com/orgs/<org>/projects/<n>`; empty skips. |
 | `project-token` | | | Token with Projects read/write; empty skips. |
 
-The calling job needs `contents`, `pull-requests` and `issues` set to `write`. With `github.token`:
-- enable *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*;
-- `.github/workflows/**` is skipped (forced CLI `packageRules` entry), since `github.token` cannot push workflow changes.
+The calling job needs `contents`, `pull-requests` and `issues` set to `write`. With `github.token`, enable *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*.
 
-Any other token updates workflows too. It needs *Contents*, *Pull requests*, *Issues*, *Workflows* and *Commit statuses* read/write, *Dependabot alerts* read, and organization *Members* read.
+Any other token needs *Contents*, *Pull requests*, *Issues*, *Workflows* and *Commit statuses* read/write, *Dependabot alerts* read, and organization *Members* read.
 
 ```yaml
 jobs:
